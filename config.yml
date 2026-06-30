@@ -60,7 +60,7 @@ storage:
           podman build -t localhost/my-db:latest /opt/app/db
           podman build -t localhost/my-web:latest /opt/app/web
 
-          touch /var/lib/build-images.done
+          exit 0
 
 systemd:
   units:
@@ -76,7 +76,7 @@ systemd:
         [Service]
         Type=oneshot
         ExecStart=/usr/local/bin/build-images.sh
-        RemainAfterExit=yes
+        RemainAfterExit=no
 
         [Install]
         WantedBy=multi-user.target
@@ -113,7 +113,7 @@ systemd:
         [Unit]
         Description=Web application container
         Requires=db.service
-        After=db.service
+        After=build-images.service
 
         [Service]
         Restart=always
